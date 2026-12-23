@@ -14,8 +14,8 @@ export const worker = defineWorker({
     issues: { enabled: true },
   },
   env: {
-    URL_WORK_PRIVATE_CHANNEL: bindings.secret(),
-    URL_MY_SPACE_CHANNEL: bindings.secret(),
+    URL_WORK_PRIVATE_NOTIFIER_CHANNEL: bindings.secret(),
+    URL_MY_SPACE_NOTIFIER_CHANNEL: bindings.secret(),
   },
 });
 

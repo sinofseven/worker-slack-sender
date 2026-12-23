@@ -15,4 +15,7 @@ export default defineConfig({
     ...(oxlint as ViteUserConfig["lint"]),
     extends: [workersLint],
   },
+  resolve: {
+    tsconfigPaths: true,
+  },
 });
