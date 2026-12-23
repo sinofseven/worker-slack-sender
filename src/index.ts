@@ -1,7 +1,8 @@
-import { env } from "cloudflare:workers";
+import { WorkerEntrypoint } from "cloudflare:workers";
 
-export default {
+export default class Worker extends WorkerEntrypoint {
+  // Worker用のハンドラーがないとデプロイできないので使わないけど置いておく
   fetch(): Response {
-    return new Response(`Hello ${env.WORLD}!`);
-  },
-} satisfies ExportedHandler;
+    return new Response(null, { status: 404 });
+  }
+}
