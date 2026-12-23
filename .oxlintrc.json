@@ -1,0 +1,50 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "jsPlugins": ["@luciferous/oxlint-plugin-directory-index"],
+  "plugins": ["eslint", "typescript", "unicorn", "oxc", "promise", "import"],
+  "ignorePatterns": ["kanban/", "**/node_modules/**"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn",
+    "perf": "warn"
+  },
+  "env": {
+    "browser": true,
+    "builtin": true,
+    "es2024": true,
+    "node": true,
+    "worker": true
+  },
+  "rules": {
+    "no-console": "error",
+    "promise/always-return": "off",
+    "typescript/no-floating-promises": "error",
+    "typescript/no-misused-promises": "error",
+    "unicorn/prefer-node-protocol": "error",
+    "directory-index/import-extensions": "error"
+  },
+  "options": {
+    "reportUnusedDisableDirectives": "error",
+    "typeAware": true,
+    "typeCheck": true
+  },
+  "overrides": [
+    {
+      "files": ["cloudflare.config.ts"],
+      "rules": {
+        "import/no-namespace": "off"
+      }
+    },
+    {
+      "files": ["src/**"],
+      "rules": {
+        "no-console": [
+          "error",
+          {
+            "allow": ["log", "warn", "error"]
+          }
+        ]
+      }
+    }
+  ]
+}
