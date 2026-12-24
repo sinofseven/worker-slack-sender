@@ -8,8 +8,13 @@
     "deploy": "cf deploy",
     "check": "cf workers types && vp check",
     "format": "vp fmt",
+    "lint": "vp lint",
     "test": "vp test",
     "typecheck": "cf workers types && vp check --no-fmt --no-lint"
+  },
+  "dependencies": {
+    "@logtape/logtape": "^2.4.3",
+    "@logtape/redaction": "^2.4.3"
   },
   "devDependencies": {
     "@cloudflare/oxlint-config": "0.3.0",
