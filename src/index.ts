@@ -1,6 +1,7 @@
 import { WorkerEntrypoint } from "cloudflare:workers";
 
-import { sendDouble } from "@/handlers/send-double";
+import { sendAnyChannels } from "@/handlers/send-any-channels";
+import { sendDoubleNotifierChannels } from "@/handlers/send-double-notifier-channels";
 import { sendMyNotifierChannel } from "@/handlers/send-my-notifier-channel";
 import { sendWorkPrivateNotifierChannel } from "@/handlers/send-work-private-notifier-channel";
 
@@ -10,8 +11,8 @@ export default class Worker extends WorkerEntrypoint {
     return new Response(null, { status: 404 });
   }
 
-  async sendDouble(body: unknown): Promise<void> {
-    return sendDouble(body);
+  async sendDoubleNotifierChannels(body: unknown): Promise<void> {
+    return sendDoubleNotifierChannels(body);
   }
 
   async sendMyNotifierChannel(body: unknown): Promise<void> {
@@ -20,5 +21,9 @@ export default class Worker extends WorkerEntrypoint {
 
   async sendWorkPrivateNotifierChannel(body: unknown): Promise<void> {
     return sendWorkPrivateNotifierChannel(body);
+  }
+
+  async sendAnyChannels(secretNames: string | Array<string>, body: unknown): Promise<void> {
+    return sendAnyChannels(secretNames, body);
   }
 }
