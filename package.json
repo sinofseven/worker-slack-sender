@@ -17,7 +17,7 @@
     "@logtape/redaction": "^2.4.3"
   },
   "devDependencies": {
-    "@cloudflare/oxlint-config": "0.3.0",
+    "@cloudflare/oxlint-config": "0.4.0",
     "@cloudflare/vite-plugin": "^2.0.0",
     "@cloudflare/vitest-plugin": "^1.8.3",
     "@luciferous/oxlint-plugin-directory-index": "^0.1.0",
